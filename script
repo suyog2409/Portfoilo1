@@ -1,0 +1,22 @@
+// Enable JS-safe animations
+document.documentElement.classList.add("js");
+
+// Mobile menu toggle
+function toggleMenu() {
+  const nav = document.getElementById("nav");
+  nav.style.display = nav.style.display === "flex" ? "none" : "flex";
+}
+
+// Fade-up animation
+const fadeElements = document.querySelectorAll(".fade-up");
+
+function revealOnScroll() {
+  fadeElements.forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight - 100) {
+      el.classList.add("show");
+    }
+  });
+}
+
+window.addEventListener("scroll", revealOnScroll);
+window.addEventListener("load", revealOnScroll);
